@@ -10,7 +10,7 @@ Descrição: Programa que ordena um vetor com o algortimo insertion sort.
 //seção de prototipação
 void insertionSort(int *, int);
 void imprimeVetor(int *, int);
-//int trocas(int, int);
+
 
 //variáveis globais
 int comp, trocas;
@@ -29,6 +29,8 @@ int main()
     insertionSort(vet, tam);
     imprimeVetor(vet, tam);
 
+    printf("\nComparacoes: %d, Trocas: %d", comp, trocas);
+
     return 0;
 
 }//fim do programa
@@ -44,12 +46,16 @@ void insertionSort(int *vet, int tam)
     {
         chave = i;
         for(j = chave; j > 0; j--)
+        {
+            comp++;
             if(vet[j] < vet[j-1])
             {
                 aux = vet[j];
                 vet[j] = vet[j-1];
                 vet[j-1] = aux;
+                trocas++;
             }
+        }
     }
 
 
