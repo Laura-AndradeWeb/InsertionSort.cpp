@@ -35,21 +35,22 @@ int main()
 
 }//fim do programa
 
-//função que ordena o vetor atravez do insertion sort
+//função que ordena o vetor atravéz do insertion sort
 void insertionSort(int *vet, int tam)
 {
 
     int chave, i, j, aux;
     chave = i = j = 0;
 
-    for(i = 1; i < tam; i++)
+    for(i = 1; i < tam; i++)//caminha com a chave no vetor para o lado direito
     {
         chave = i;
-        for(j = chave; j > 0; j--)
+        for(j = chave; j > 0; j--)//caminha para esquerda no vetor
         {
             comp++;
-            if(vet[j] < vet[j-1])
+            if(vet[j] < vet[j-1])//compara o número na posição j com o anterior
             {
+                //troca caso o número for menor que o número que o antecede
                 aux = vet[j];
                 vet[j] = vet[j-1];
                 vet[j-1] = aux;
@@ -61,6 +62,7 @@ void insertionSort(int *vet, int tam)
 
 }
 
+//função para imprimir o vetor
 void imprimeVetor(int *vet, int tam)
 {
 
